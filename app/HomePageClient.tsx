@@ -27,6 +27,13 @@ const subjectsArr: subjectType[] = [
     description: "Hệ thống câu hỏi ôn tập theo chương.",
     pageUrl: "/hcm",
   },
+  {
+    id: 3,
+    name: "Lịch Sử Đảng Cộng sản Việt Nam",
+    icon: BookOpen,
+    description: "Hệ thống câu hỏi ôn tập theo chương.",
+    pageUrl: "/lsd",
+  },
 ];
 
 function HomePageClient() {
@@ -65,7 +72,7 @@ function HomePageClient() {
                   router.push(item.pageUrl);
                 }}
                 key={item.id}
-                className="bg-white group hover:-translate-y-1 transition duration-300 hover:shadow-xl rounded-xl cursor-pointer max-w-95 p-5 flex flex-col gap-3 w-full md:flex-1"
+                className="bg-white group hover:-translate-y-1 transition duration-300 hover:shadow-xl rounded-xl cursor-pointer h-55 max-w-95 p-5 flex flex-col gap-3 w-full md:flex-1"
               >
                 <div className="w-10 bg-[#DD4677] h-10 rounded-2xl cursor-pointer flex justify-center items-center">
                   <Icon className="text-white" size={20} />

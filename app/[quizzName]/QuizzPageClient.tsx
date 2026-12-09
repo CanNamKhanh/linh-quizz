@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chineseQuestions } from "../services/ChineseQuizz";
 import { HoChiMinhQuestion } from "../services/HoChiMinhQuizz";
+import { lsdQuestion } from "../services/LichSuDangQuizz";
 
 type Question = {
   id: number;
@@ -27,6 +28,8 @@ function QuizzPageClient() {
     questions = chineseQuestions as Question[];
   } else if (pathName === "/hcm") {
     questions = HoChiMinhQuestion as Question[];
+  } else if (pathName === "/lsd") {
+    questions = lsdQuestion as Question[];
   }
 
   const storageKey = `quiz_answers_${pathName}`;
@@ -181,7 +184,11 @@ function QuizzPageClient() {
         <div className="bg-white rounded-3xl shadow-xl p-10 max-w-md w-full text-center border border-pink-100">
           <div className="text-5xl mb-4">📝</div>
           <h1 className="text-3xl font-bold text-gray-800 mb-2">
-            {pathName === "/chinese" ? "Quiz Tiếng Trung" : "Quiz Hồ Chí Minh"}
+            {pathName === "/chinese"
+              ? "Quiz Tiếng Trung"
+              : pathName === "/hcm"
+                ? "Quiz Hồ Chí Minh"
+                : "Quiz Lịch Sử Đảng"}
           </h1>
           <p className="text-gray-500 mb-2">
             Tổng cộng{" "}
